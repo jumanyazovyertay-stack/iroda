@@ -179,5 +179,98 @@
     setInterval(createSnowflake, 200);
   </script>
 
+
+
+<!-- INTERACTIVE GAME MODAL -->
+<div id="gameModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+  <div class="bg-white text-gray-800 rounded-2xl p-8 max-w-2xl w-full animate__animated animate__zoomIn">
+    <h2 class="text-3xl font-bold mb-4 text-center">🎮 IRODA O‘YINI</h2>
+    <p class="text-center mb-6">To‘g‘ri javobni tanlang va o‘z irodangizni sinab ko‘ring!</p>
+
+    <div id="question" class="text-xl font-semibold mb-4"></div>
+    <div id="answers" class="grid grid-cols-1 gap-3"></div>
+
+    <div class="flex justify-between mt-6">
+      <span id="score" class="font-bold">Ball: 0</span>
+      <button onclick="closeGame()" class="px-4 py-2 bg-red-500 text-white rounded-xl">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// GAME DATA
+const questions = [
+  {
+    q: "Iroda nima?",
+    a: [
+      { t: "Ongli ravishda xatti-harakatni boshqarish qobiliyati", c: true },
+      { t: "Faqat his-tuyg‘ular majmui", c: false },
+      { t: "Tasodifiy harakat", c: false }
+    ]
+  },
+  {
+    q: "Irodaviy harakatga misol qaysi?",
+    a: [
+      { t: "Qiyin bo‘lsa ham dars tayyorlash", c: true },
+      { t: "Tasodifan harakat qilish", c: false },
+      { t: "Hech narsani rejalamaslik", c: false }
+    ]
+  },
+  {
+    q: "Irodaning birinchi bosqichi nima?",
+    a: [
+      { t: "Maqsad qo‘yish", c: true },
+      { t: "Natijani baholash", c: false },
+      { t: "Mukofot olish", c: false }
+    ]
+  }
+];
+
+let qIndex = 0;
+let score = 0;
+
+function startGame() {
+  document.getElementById('gameModal').classList.remove('hidden');
+  loadQuestion();
+}
+
+function closeGame() {
+  document.getElementById('gameModal').classList.add('hidden');
+  qIndex = 0;
+  score = 0;
+}
+
+function loadQuestion() {
+  const q = questions[qIndex];
+  document.getElementById('question').innerText = q.q;
+  const answersDiv = document.getElementById('answers');
+  answersDiv.innerHTML = "";
+
+  q.a.forEach(ans => {
+    const btn = document.createElement('button');
+    btn.className = "px-4 py-2 rounded-xl bg-indigo-500 text-white hover:bg-indigo-600";
+    btn.innerText = ans.t;
+    btn.onclick = () => selectAnswer(ans.c);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(correct) {
+  if (correct) {
+    score += 10;
+    alert('✅ To‘g‘ri! Iroda kuchaymoqda!');
+  } else {
+    alert('❌ Noto‘g‘ri. Yana urinib ko‘ring');
+  }
+  document.getElementById('score').innerText = 'Ball: ' + score;
+  qIndex++;
+  if (qIndex < questions.length) {
+    loadQuestion();
+  } else {
+    alert('🎉 O‘yin tugadi! Sizning ballingiz: ' + score);
+  }
+}
+</script>
+
 </body>
 </html>
