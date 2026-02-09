@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psixologiya | Iroda mavzusi</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    .slide { display: none; }
+    .slide.active { display: flex; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-600 to-purple-700 min-h-screen text-white flex items-center justify-center">
+
+  <div class="w-full max-w-5xl bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl p-10">
+    
+    <!-- Slides -->
+    <div id="slides">
+
+      <!-- 1 -->
+      <div class="slide active flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-4xl font-bold mb-4">Iroda tushunchasi</h1>
+        <p class="text-lg">Iroda — bu shaxsning ongli ravishda o‘z xatti-harakatlarini boshqarish, qiyinchiliklarni yengib maqsad sari intilish qobiliyatidir.</p>
+      </div>
+
+      <!-- 2 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Irodaning ahamiyati</h1>
+        <ul class="text-lg list-disc text-left max-w-xl">
+          <li>Maqsadga erishishda yordam beradi</li>
+          <li>Qiyinchiliklarni yengishga o‘rgatadi</li>
+          <li>Mas’uliyat hissini oshiradi</li>
+        </ul>
+      </div>
+
+      <!-- 3 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Irodaviy harakat</h1>
+        <p class="text-lg">Irodaviy harakat — bu ongli ravishda tanlangan va maqsadga yo‘naltirilgan faoliyatdir.</p>
+      </div>
+
+      <!-- 4 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Irodaning bosqichlari</h1>
+        <ol class="text-lg list-decimal text-left max-w-xl">
+          <li>Maqsad qo‘yish</li>
+          <li>Qaror qabul qilish</li>
+          <li>Harakatni bajarish</li>
+          <li>Natijani baholash</li>
+        </ol>
+      </div>
+
+      <!-- 5 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Iroda va motivatsiya</h1>
+        <p class="text-lg">Motivatsiya irodaning harakatga kelishiga sabab bo‘ladi. Kuchli motiv — kuchli iroda demakdir.</p>
+      </div>
+
+      <!-- 6 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Irodaviy sifatlar</h1>
+        <ul class="text-lg list-disc text-left max-w-xl">
+          <li>Sabr-toqat</li>
+          <li>Qat’iyat</li>
+          <li>Jasorat</li>
+          <li>Mustaqillik</li>
+        </ul>
+      </div>
+
+      <!-- 7 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Irodaning rivojlanishi</h1>
+        <p class="text-lg">Iroda mashqlar, tarbiya va o‘z ustida ishlash orqali rivojlanadi.</p>
+      </div>
+
+      <!-- 8 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">O‘quvchilarda iroda</h1>
+        <p class="text-lg">Maktab yoshida iroda o‘qish, intizom va mustaqil fikrlash orqali shakllanadi.</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Iroda yetishmasligi oqibatlari</h1>
+        <ul class="text-lg list-disc text-left max-w-xl">
+          <li>Mas’uliyatsizlik</li>
+          <li>Tez taslim bo‘lish</li>
+          <li>O‘ziga ishonchsizlik</li>
+        </ul>
+      </div>
+
+      <!-- 10 -->
+      <div class="slide flex-col items-center text-center animate__animated animate__fadeIn">
+        <h1 class="text-3xl font-bold mb-4">Xulosa</h1>
+        <p class="text-lg">Iroda — shaxs kamolotining muhim omili bo‘lib, uni rivojlantirish har bir inson uchun zarurdir.</p>
+      </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex justify-between mt-10">
+      <button onclick="prevSlide()" class="px-6 py-2 bg-white/20 rounded-xl hover:bg-white/30">⬅ Oldingi</button>
+      <button onclick="nextSlide()" class="px-6 py-2 bg-white/20 rounded-xl hover:bg-white/30">Keyingi ➡</button>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      slides[index].classList.add('active');
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      showSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + slides.length) % slides.length;
+      showSlide(current);
+    }
+  </script>
+
+</body>
+</html>
